@@ -12,3 +12,79 @@
  *
  * https://refactoring.guru/es/design-patterns/builder
  */
+
+import { COLORS } from "../helpers/colors.ts"
+
+class Computer {
+    public cpu: string = 'cpu - not defined';
+    public ram: string = 'ram - not defined';
+    public storage: string = 'storage - not defined';
+    public gpu?: string;
+
+    displayConfiguracion(){
+        console.log(`Computer Configuration:
+        CPU: ${this.cpu}
+        RAM: ${this.ram}
+        Storage: ${this.storage}
+        GPU: ${this.gpu ? this.gpu : 'No GPU installed'} `);   
+    }
+
+}
+
+class ComputerBuilder {
+    
+    private computer: Computer;
+    
+    constructor() {
+        this.computer = new Computer();
+    }
+    
+    public setCPU(cpu: string): ComputerBuilder {
+        this.computer.cpu = cpu;
+        return this;
+    }
+    
+    public setRAM(ram: string): ComputerBuilder {       
+        this.computer.ram = ram;
+        return this;
+    }
+    
+    public setStorage(storage: string): ComputerBuilder {
+        this.computer.storage = storage;
+        return this;
+    }
+    
+    public setGPU(gpu: string): ComputerBuilder {
+        this.computer.gpu = gpu;
+        return this;
+    }
+    
+    public build(): Computer {
+        return this.computer;
+    }   
+}
+
+function main() {
+
+    const basicComputer = new ComputerBuilder()
+        .setCPU('Intel Core 2 Dúo')
+        .setRAM('4GB')
+        .setStorage('256GB')
+        .build();
+
+    const gamingComputer: Computer = new ComputerBuilder()
+        .setCPU('Intel Core i9')
+        .setRAM('32GB')        
+        .setStorage('1TB SSD')
+        .setGPU('NVIDIA RTX 3080')
+        .build();
+
+    
+    
+    console.log('%cComputadora básica:', COLORS.blue);
+    basicComputer.displayConfiguracion();
+
+    console.log('%cComputadora para juegos:', COLORS.green);
+    gamingComputer.displayConfiguracion();
+}
+main();
