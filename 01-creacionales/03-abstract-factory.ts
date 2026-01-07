@@ -17,3 +17,74 @@
  *  (en este caso, hamburguesas y bebidas) sin especificar las clases concretas
  *  de cada uno de esos objetos en el código principal.
  */
+
+interface Hamburger {
+  prepared(): void;
+}
+
+interface Drink {
+  pour(): void;
+}
+
+class ChickenBurger implements Hamburger {
+  prepared(): void {
+    console.log("%cChicken Burger prepared", COLORS.yellow);
+  }
+}
+
+class BeefBurger implements Hamburger {
+  prepared(): void {
+    console.log("%cBeef Burger prepared", COLORS.red);
+  }
+}
+
+class Water implements Drink {
+  pour(): void {
+    console.log("%cWater poured", COLORS.blue);
+  }
+}
+
+class Soda implements Drink {
+  pour(): void {
+    console.log("%cSoda poured", COLORS.cyan);
+  }
+}
+
+interface RestaurantFactory {
+  createHamburger(): Hamburger;
+  createDrink(): Drink;
+}
+
+class FastFoodRestaurantFactory implements RestaurantFactory {
+  createHamburger(): Hamburger {
+    return new BeefBurger();
+  }
+
+  createDrink(): Drink {
+    return new Soda();
+  }
+}
+
+class HealthyRestaurantFactory implements RestaurantFactory {
+  createHamburger(): Hamburger {
+    return new ChickenBurger();
+  }
+
+  createDrink(): Drink {
+    return new Water();
+  }
+}
+
+function main(factory: RestaurantFactory) {
+  const hamburger = factory.createHamburger();
+  const drink = factory.createDrink();
+
+  hamburger.prepared();
+  drink.pour();
+
+  console.log("/n%cPedido del menú regular", COLORS.green);
+  main(new FastFoodRestaurantFactory());
+
+  console.log("/n%cPedido del menú saludable/n", COLORS.green);
+  main(new HealthyRestaurantFactory());
+}
