@@ -46,7 +46,7 @@ class MercadoPagoService {
 
 // Adaptador para PayPal
 class PayPalAdapter implements PaymentProcessor {
-  private paypalService = new PayPalService();
+  private paypalService: PayPalService = new PayPalService();
 
   processPayment(amount: number): void {
     this.paypalService.sendPayment(amount);
@@ -55,7 +55,7 @@ class PayPalAdapter implements PaymentProcessor {
 
 // Adaptador para Stripe
 class StripeAdapter implements PaymentProcessor {
-  private stripeService = new StripeService();
+  private stripeService: StripeService = new StripeService();
 
   processPayment(amount: number): void {
     this.stripeService.makeCharge(amount);
@@ -64,7 +64,7 @@ class StripeAdapter implements PaymentProcessor {
 
 // Adaptador para MercadoPago
 class MercadoPagoAdapter implements PaymentProcessor {
-  private mercadoPagoService = new MercadoPagoService();
+  private mercadoPagoService: MercadoPagoService = new MercadoPagoService();
 
   processPayment(amount: number): void {
     this.mercadoPagoService.pay(amount);
